@@ -1,18 +1,46 @@
-import { Button, VerticalBox } from "std-widgets.slint";
+import { Button, VerticalBox, HorizontalBox, Slider, GridBox } from "std-widgets.slint";
 
-export component AppWindow inherits Window {
-    in-out property <int> counter: 42;
-    callback request-increase-value();
-    VerticalBox {
-        Text {
-            text: "Counter: \{root.counter}";
+component ValueSelector {
+    in-out property <float> _value;
+
+    HorizontalBox {
+        Slider {
+            minimum: 0;
+            maximum: 255;
+            value <=> _value;
+            width: 150px;
         }
 
-        Button {
-            text: "Increase value";
-            clicked => {
-                root.request-increase-value();
+        Text {
+            text: _value.floor();
+        }
+    }
+}
+
+export component AppWindow inherits Window {
+    GridLayout {
+        Row {
+            Text {
+                text: "Red";
             }
+
+            red := ValueSelector { }
+        }
+
+        Row {
+            Text {
+                text: "Green";
+            }
+
+            green := ValueSelector { }
+        }
+
+        Row {
+            Text {
+                text: "Blue";
+            }
+
+            blue := ValueSelector { }
         }
     }
 }
