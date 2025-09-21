@@ -18,29 +18,41 @@ component ValueSelector {
 }
 
 export component AppWindow inherits Window {
-    GridLayout {
-        Row {
-            Text {
-                text: "Red";
+    VerticalBox {
+        GridLayout {
+            Row {
+                Text {
+                    text: "Red";
+                }
+
+                redV := ValueSelector { }
             }
 
-            red := ValueSelector { }
+            Row {
+                Text {
+                    text: "Green";
+                }
+
+                greenV := ValueSelector { }
+            }
+
+            Row {
+                Text {
+                    text: "Blue";
+                }
+
+                blueV := ValueSelector { }
+            }
         }
 
-        Row {
-            Text {
-                text: "Green";
-            }
-
-            green := ValueSelector { }
+        function getColor() -> brush {
+            return rgb(redV._value, greenV._value, blueV._value);
         }
 
-        Row {
-            Text {
-                text: "Blue";
-            }
-
-            blue := ValueSelector { }
+        Rectangle {
+            background: getColor();
+            width: 200px;
+            height: 80px;
         }
     }
 }
